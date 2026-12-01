@@ -54,6 +54,17 @@ export function resetRows(key: string): EntryRow[] {
   return rows
 }
 
+// 通用集合：点位合并凭据、撞合并失败的到访申请等不对应业务模块的数据，
+// 同样持久化在 localStorage 的同一存储键下，按集合名取存。
+export function listCollection<T>(name: string): T[] {
+  const value = allRows()[name] as unknown
+  return Array.isArray(value) ? (clone(value) as T[]) : []
+}
+
+export function saveCollection<T>(name: string, items: T[]): void {
+  saveRows(name, items as unknown as EntryRow[])
+}
+
 export function storageKey(): string {
   return STORAGE_KEY
 }
